@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Code, LogIn, Sparkles, MessageCircle, PhoneCall, ShoppingBag, Shield } from "lucide-react";
+import { Menu, X, Code, LogIn, Sparkles, MessageCircle, PhoneCall, ShoppingBag, Shield, Calculator } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { Link } from "react-router-dom";
 import ProfileMenu from "./ProfileMenu";
@@ -23,6 +23,10 @@ const Navigation = () => {
   }, []);
 
   const scrollToSection = (sectionId: string) => {
+    if (window.location.pathname !== '/') {
+      window.location.href = `/#${sectionId}`;
+      return;
+    }
     const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
@@ -99,6 +103,13 @@ const Navigation = () => {
                 {item.label}
               </button>
             ))}
+            <Link 
+              to="/pricelist" 
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-primary/30 bg-primary/5 text-primary hover:bg-primary/10 text-xs font-bold transition-all shadow-xs"
+            >
+              <Calculator className="w-3.5 h-3.5" />
+              <span>প্রাইস লিস্ট</span>
+            </Link>
             <div className="h-5 w-[1px] bg-border mx-1" />
             <ThemeToggle />
             {user ? (
@@ -168,6 +179,17 @@ const Navigation = () => {
             </div>
 
             <div className="flex flex-col space-y-1">
+              <Link
+                to="/pricelist"
+                onClick={() => setIsOpen(false)}
+                className="w-full text-left py-2.5 px-3 mb-1.5 rounded-xl bg-primary/10 border border-primary/20 text-primary font-bold text-xs sm:text-sm transition-colors flex items-center justify-between shadow-xs"
+              >
+                <span className="flex items-center gap-2">
+                  <Calculator className="w-4 h-4 text-primary" />
+                  কাজের প্রাইস লিস্ট ও রিকোয়েস্ট
+                </span>
+                <span className="text-xs">→</span>
+              </Link>
               {navItems.map((item) => (
                 <button
                   key={item.id}

@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Link } from "react-router-dom";
 import { 
   ChevronDown, 
   FolderOpen, 
@@ -12,10 +13,11 @@ import {
   Terminal, 
   Award, 
   Zap, 
-  ArrowRight,
-  ExternalLink,
-  Layers,
-  Star
+  ArrowRight, 
+  ExternalLink, 
+  Layers, 
+  Star,
+  Calculator
 } from "lucide-react";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
 import ProjectEstimateModal from "./ProjectEstimateModal";
@@ -136,13 +138,15 @@ const Hero = () => {
               />
 
               <Button 
-                onClick={scrollToProjects}
+                asChild
                 variant="ghost" 
                 size="default"
-                className="hidden sm:inline-flex hover-lift py-6 px-4 text-sm font-semibold rounded-2xl gap-2 text-muted-foreground hover:text-foreground"
+                className="hidden sm:inline-flex hover-lift py-6 px-4 text-sm font-semibold rounded-2xl gap-2 text-primary hover:text-primary hover:bg-primary/10"
               >
-                <FolderOpen className="w-4 h-4 text-primary" />
-                <span>প্রজেক্ট গ্যালারি</span>
+                <Link to="/pricelist">
+                  <Calculator className="w-4 h-4 text-primary" />
+                  <span>প্রাইস লিস্ট</span>
+                </Link>
               </Button>
             </div>
 

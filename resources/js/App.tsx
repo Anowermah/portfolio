@@ -13,6 +13,7 @@ import ScrollToTop from "./components/ScrollToTop";
 
 // Lazy loaded pages for better performance
 const Index = lazy(() => import("./pages/Index"));
+const PriceList = lazy(() => import("./pages/PriceList"));
 const Auth = lazy(() => import("./pages/Auth"));
 const Profile = lazy(() => import("./pages/Profile"));
 const Settings = lazy(() => import("./pages/Settings"));
@@ -48,6 +49,10 @@ const App = () => (
                 <Suspense fallback={<PageLoader />}>
                   <Routes>
                     <Route path="/" element={<Index />} />
+                    <Route path="/pricelist" element={<PriceList />} />
+                    <Route path="/pricing" element={<PriceList />} />
+                    <Route path="/estimate" element={<PriceList />} />
+                    <Route path="/order" element={<PriceList />} />
                     <Route path="/auth" element={<Auth />} />
                     <Route path="/profile" element={<Profile />} />
                     <Route path="/settings" element={<Settings />} />
