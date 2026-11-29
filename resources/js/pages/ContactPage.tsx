@@ -40,47 +40,47 @@ const ContactPage = () => {
             </Link>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs sm:text-sm font-semibold mb-3">
-            <Phone className="w-4 h-4 text-primary" />
-            <span>সরাসরি যোগাযোগ ও পরামর্শ</span>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold mb-2.5">
+            <Phone className="w-3.5 h-3.5 text-primary" />
+            <span>যোগাযোগ</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground mb-3 sm:mb-4">
-            আসুন কথা বলি আপনার <span className="text-gradient">পরবর্তী প্রজেক্ট</span> নিয়ে
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground mb-2 sm:mb-3">
+            যোগাযোগ <span className="text-gradient">করুন</span>
           </h1>
 
-          <p className="text-xs sm:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            যেকোনো প্রশ্ন, নতুন প্রজেক্টের পরিকল্পনা বা ফ্রি পরামর্শের জন্য সরাসরি কল, মেসেজ বা হোয়াটসঅ্যাপে যুক্ত হতে পারেন। আমরা সবসময় সহযোগিতায় প্রস্তুত।
+          <p className="text-xs sm:text-sm text-muted-foreground max-w-xl mx-auto leading-relaxed">
+            প্রজেক্ট আলোচনা বা যেকোনো প্রয়োজনে বার্তা দিন।
           </p>
 
           {/* Quick Direct Contact Buttons */}
-          <div className="flex flex-wrap items-center justify-center gap-3 mt-6">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 mt-5">
             <Button
               onClick={handleWhatsApp}
-              size="lg"
-              className="rounded-2xl gap-2 font-bold text-xs sm:text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-md hover-lift"
+              size="default"
+              className="rounded-xl gap-2 font-semibold text-xs sm:text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm hover-lift"
             >
               <MessageCircle className="w-4 h-4" />
-              <span>WhatsApp এ চ্যাট করুন</span>
+              <span>WhatsApp</span>
             </Button>
             <Button
               onClick={handleCall}
               variant="outline"
-              size="lg"
-              className="rounded-2xl gap-2 font-bold text-xs sm:text-sm border-primary/30 hover:bg-primary/10 shadow-xs"
+              size="default"
+              className="rounded-xl gap-2 font-semibold text-xs sm:text-sm border-primary/30 hover:bg-primary/10 shadow-xs"
             >
               <PhoneCall className="w-4 h-4 text-primary" />
-              <span>সরাসরি কল দিন</span>
+              <span>কল করুন</span>
             </Button>
             <Button
               asChild
               variant="secondary"
-              size="lg"
-              className="rounded-2xl gap-2 font-bold text-xs sm:text-sm shadow-xs"
+              size="default"
+              className="rounded-xl gap-2 font-semibold text-xs sm:text-sm shadow-xs"
             >
               <Link to="/pricelist">
                 <Calculator className="w-4 h-4 text-primary" />
-                <span>কাজের প্রাইস লিস্ট দেখুন</span>
+                <span>প্রাইস লিস্ট</span>
               </Link>
             </Button>
           </div>

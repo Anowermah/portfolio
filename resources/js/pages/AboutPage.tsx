@@ -26,17 +26,17 @@ const AboutPage = () => {
             </Link>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs sm:text-sm font-semibold mb-3">
-            <User className="w-4 h-4 text-primary" />
-            <span>আমার সম্পর্কে বিস্তারিত জানুন</span>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold mb-2.5">
+            <User className="w-3.5 h-3.5 text-primary" />
+            <span>পরিচিতি ও লক্ষ্য</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground mb-3 sm:mb-4">
-            পরিচিতি ও <span className="text-gradient">কর্মজীবন</span>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground mb-2 sm:mb-3">
+            পরিচিতি ও <span className="text-gradient">লক্ষ্য</span>
           </h1>
 
-          <p className="text-xs sm:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            প্রযুক্তি ও ক্রিয়েটিভিটির সমন্বয়ে আধুনিক ডিজিটাল সমাধান তৈরিতে আমি নিবেদিত। এখানে আমার গল্প, অভিজ্ঞতা ও লক্ষ্য বিস্তারিত উপস্থাপন করা হয়েছে।
+          <p className="text-xs sm:text-sm text-muted-foreground max-w-xl mx-auto leading-relaxed">
+            ক্লিন কোড ও নান্দনিক ডিজাইনে আধুনিক ডিজিটাল সমাধান।
           </p>
         </div>
       </section>
@@ -48,32 +48,32 @@ const AboutPage = () => {
       <Experience />
 
       {/* Relationship CTA Section */}
-      <section className="py-12 bg-muted/20 border-t border-border/60">
+      <section className="py-10 bg-muted/20 border-t border-border/60">
         <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
-          <div className="p-6 sm:p-10 rounded-3xl bg-card border border-border shadow-lg flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-            <div className="space-y-2 max-w-xl">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-primary px-3 py-1 rounded-full bg-primary/10">
-                <Sparkles className="w-3.5 h-3.5" /> পরবর্তী পদক্ষেপ
+          <div className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-card border border-border shadow-md flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left">
+            <div className="space-y-1.5 max-w-lg">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-primary px-2.5 py-0.5 rounded-full bg-primary/10">
+                <Sparkles className="w-3 h-3" /> প্রজেক্ট ও মূল্য তালিকা
               </span>
-              <h3 className="text-xl sm:text-2xl font-bold text-foreground">
-                আমার করা সফল প্রজেক্টগুলো দেখতে চান?
+              <h3 className="text-lg sm:text-xl font-bold text-foreground">
+                কাজের নমুনা দেখতে চান?
               </h3>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                বিভিন্ন প্রতিষ্ঠান ও এজেন্সির জন্য তৈরি করা লাইভ ওয়েবসাইট এবং ডিজাইন পোর্টফোলিও দেখুন অথবা সরাসরি কাজের মূল্য তালিকা যাচাই করুন।
+              <p className="text-xs sm:text-sm text-muted-foreground">
+                সম্পন্ন করা লাইভ প্রজেক্ট ও প্যাকেজসমূহ দেখুন।
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto shrink-0">
-              <Button asChild variant="outline" size="lg" className="rounded-xl gap-2 w-full sm:w-auto text-xs sm:text-sm font-bold">
+            <div className="flex flex-col sm:flex-row items-center gap-2.5 w-full md:w-auto shrink-0">
+              <Button asChild variant="outline" size="default" className="rounded-xl gap-2 w-full sm:w-auto text-xs sm:text-sm font-semibold">
                 <Link to="/projects">
                   <FolderKanban className="w-4 h-4 text-primary" />
-                  <span>প্রজেক্ট পোর্টফোলিও</span>
+                  <span>পোর্টফোলিও</span>
                 </Link>
               </Button>
-              <Button asChild variant="hero" size="lg" className="rounded-xl gap-2 w-full sm:w-auto text-xs sm:text-sm font-bold shadow-md">
+              <Button asChild variant="hero" size="default" className="rounded-xl gap-2 w-full sm:w-auto text-xs sm:text-sm font-semibold shadow-sm">
                 <Link to="/pricelist">
                   <Calculator className="w-4 h-4" />
-                  <span>প্রাইস ও প্যাকেজ</span>
+                  <span>প্রাইস লিস্ট</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </Button>

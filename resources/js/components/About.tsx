@@ -53,18 +53,18 @@ const About = () => {
     <section id="about" className="py-8 sm:py-20 bg-card/40 relative overflow-hidden border-y border-border/50">
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-16">
+        <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-12">
           {about.badge && (
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-[11px] sm:text-sm font-medium mb-2 sm:mb-3">
-              <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-primary" />
-              <span>{about.badge}</span>
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-[11px] sm:text-xs font-semibold mb-2">
+              <Sparkles className="w-3 h-3 text-primary" />
+              <span>{about.badge || "পরিচিতি"}</span>
             </div>
           )}
-          <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold mb-2 sm:mb-4">
-            {about.section_title || 'পরিচিতি ও কর্মজীবন'}
+          <h2 className="text-2xl sm:text-4xl font-bold mb-2">
+            {about.section_title || 'পরিচিতি ও লক্ষ্য'}
           </h2>
-          <p className="text-xs sm:text-base text-muted-foreground px-2">
-            {about.section_subtitle}
+          <p className="text-xs sm:text-sm text-muted-foreground px-2">
+            {about.section_subtitle || 'ক্লিন কোড ও নান্দনিক ডিজাইনে আধুনিক ডিজিটাল সমাধান।'}
           </p>
         </div>
 
@@ -122,16 +122,16 @@ const About = () => {
           </div>
 
           {/* Right Column: Detailed Story & Highlights */}
-          <div className="lg:col-span-7 space-y-6 sm:space-y-8">
-            <div className="space-y-4">
-              <h3 className="text-2xl sm:text-3xl font-bold text-foreground leading-snug">
-                {about.story_heading || 'ডিজিটাল উদ্ভাবন এবং আধুনিক ওয়েব আর্কিটেকচারে পারদর্শী'}
+          <div className="lg:col-span-7 space-y-5 sm:space-y-6">
+            <div className="space-y-3">
+              <h3 className="text-xl sm:text-2xl font-bold text-foreground leading-snug">
+                {about.story_heading || 'ক্লিন আর্কিটেকচার ও ক্রিয়েটিভ ডিজাইন'}
               </h3>
-              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                {about.story_p1}
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                {about.story_p1 || 'ক্লিন কোড, রেসপন্সিভ লেআউট এবং আধুনিক ওয়েব অ্যাপ্লিকেশন তৈরিতে নিবেদিত।'}
               </p>
               {about.story_p2 && (
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                   {about.story_p2}
                 </p>
               )}
@@ -196,15 +196,15 @@ const About = () => {
             )}
 
             {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 pt-4">
+            <div className="flex flex-col sm:flex-row gap-3 pt-2">
               <Button 
                 onClick={handleDownloadResume}
                 variant="hero" 
-                size="lg" 
-                className="hover-lift py-6 px-6 rounded-xl font-semibold shadow-md gap-2"
+                size="default" 
+                className="hover-lift py-5 px-5 rounded-xl text-xs sm:text-sm font-semibold shadow-sm gap-2"
               >
-                <FileDown className="w-5 h-5" />
-                {about.resume_url ? 'রেজুমি / সিভি ডাউনলোড' : 'সিভির জন্য অনুরোধ করুন'}
+                <FileDown className="w-4 h-4" />
+                {about.resume_url ? 'সিভি ডাউনলোড' : 'সিভির অনুরোধ'}
               </Button>
               <Button 
                 onClick={() => {
@@ -214,11 +214,11 @@ const About = () => {
                   }
                 }}
                 variant="outline" 
-                size="lg" 
-                className="hover-lift py-6 px-6 rounded-xl font-semibold gap-2"
+                size="default" 
+                className="hover-lift py-5 px-5 rounded-xl text-xs sm:text-sm font-semibold gap-2"
               >
-                <Mail className="w-5 h-5 text-primary" />
-                সরাসরি বার্তা দিন
+                <Mail className="w-4 h-4 text-primary" />
+                বার্তা পাঠান
               </Button>
             </div>
           </div>

@@ -389,17 +389,17 @@ const PriceList = () => {
             </Link>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs sm:text-sm font-semibold mb-3">
-            <Sparkles className="w-4 h-4 text-primary" />
-            <span>অফিসিয়াল মূল্য তালিকা ও প্রজেক্ট রিকোয়েস্ট হাব</span>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold mb-2.5">
+            <Sparkles className="w-3.5 h-3.5 text-primary" />
+            <span>মূল্য তালিকা ও অর্ডার</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground mb-3 sm:mb-4">
-            কাজের <span className="text-gradient">প্রাইস লিস্ট</span> ও ডিজাইন রিকোয়েস্ট
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground mb-2 sm:mb-3">
+            কাজের <span className="text-gradient">প্রাইস লিস্ট</span>
           </h1>
 
-          <p className="text-xs sm:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            স্বচ্ছ মূল্য তালিকা ও আপনার বাজেটের মধ্যে সেরা কোয়ালিটির নিশ্চয়তা। যেকোনো প্যাকেজ নির্বাচন করুন অথবা সরাসরি কাস্টম রিকোয়েস্ট ফর্ম পূরণ করুন।
+          <p className="text-xs sm:text-sm text-muted-foreground max-w-xl mx-auto leading-relaxed">
+            স্বচ্ছ মূল্য তালিকা ও বাজেটের মধ্যে সেরা কোয়ালিটির নিশ্চয়তা।
           </p>
         </div>
       </section>
@@ -512,16 +512,16 @@ const PriceList = () => {
       <section id="request-form" className="py-8 sm:py-16 bg-muted/20 border-t border-border/60">
         <div className="container mx-auto px-4 sm:px-6 max-w-3xl">
           <Card className="border border-border/80 shadow-lg rounded-2xl sm:rounded-3xl overflow-hidden bg-card">
-            <CardHeader className="bg-primary/5 border-b border-border/60 p-4 sm:p-6 text-center">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mx-auto mb-2">
+            <CardHeader className="bg-primary/5 border-b border-border/60 p-4 sm:p-5 text-center">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary/10 text-primary text-xs font-semibold mx-auto mb-1.5">
                 <Calculator className="w-3.5 h-3.5" />
-                <span>অনলাইন ডিজাইন ও কোটেশন রিকোয়েস্ট</span>
+                <span>অনলাইন রিকোয়েস্ট</span>
               </div>
-              <CardTitle className="text-xl sm:text-2xl font-bold text-foreground">
-                কাস্টম প্রজেক্ট রিকোয়েস্ট ফর্ম
+              <CardTitle className="text-lg sm:text-xl font-bold text-foreground">
+                প্রজেক্ট রিকোয়েস্ট ফর্ম
               </CardTitle>
               <CardDescription className="text-xs sm:text-sm text-muted-foreground mt-1">
-                আপনার চাহিদা অনুযায়ী ফর্মটি পূরণ করে সাবমিট করুন। আমরা দ্রুত আপনার সাথে যোগাযোগ করব।
+                ফর্মটি পূরণ করে সাবমিট করুন, দ্রুত যোগাযোগ করা হবে।
               </CardDescription>
             </CardHeader>
 

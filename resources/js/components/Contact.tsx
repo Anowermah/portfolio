@@ -131,34 +131,34 @@ const Contact = () => {
   return (
     <section className="py-8 sm:py-20 bg-background">
       <div className="container mx-auto px-4 sm:px-6">
-        <div className="text-center mb-6 sm:mb-16">
-          <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold mb-2 sm:mb-4">
+        <div className="text-center mb-6 sm:mb-12">
+          <h2 className="text-2xl sm:text-4xl font-bold mb-2">
             {contactInfo.section_title || 'যোগাযোগ করুন'}
           </h2>
-          <p className="text-xs sm:text-lg text-muted-foreground max-w-2xl mx-auto px-2">
-            {contactInfo.section_subtitle || 'আপনার কোনো প্রশ্ন বা প্রজেক্ট নিয়ে আলোচনা করতে সরাসরি যোগাযোগ করতে পারেন'}
+          <p className="text-xs sm:text-sm text-muted-foreground max-w-xl mx-auto px-2">
+            {contactInfo.section_subtitle || 'প্রজেক্ট আলোচনা বা যেকোনো প্রয়োজনে বার্তা দিন'}
           </p>
         </div>
 
         {/* Quick Contact Action Buttons */}
-        <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 justify-center items-stretch sm:items-center max-w-xl mx-auto mb-6 sm:mb-16">
+        <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-4 justify-center items-stretch sm:items-center max-w-lg mx-auto mb-6 sm:mb-12">
           <Button 
             onClick={handleWhatsAppClick}
             variant="hero" 
             size="default" 
-            className="hover-lift bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 sm:py-6 rounded-xl shadow-sm text-xs sm:text-base"
+            className="hover-lift bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 sm:py-5 rounded-xl shadow-xs text-xs sm:text-sm"
           >
-            <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5 mr-1.5 sm:mr-2" />
-            WhatsApp এ মেসেজ করুন
+            <MessageCircle className="w-4 h-4 mr-1.5" />
+            WhatsApp
           </Button>
           <Button 
             onClick={handleCallClick}
             variant="hero-outline" 
             size="default" 
-            className="hover-lift font-semibold py-3 sm:py-6 rounded-xl text-xs sm:text-base"
+            className="hover-lift font-semibold py-3 sm:py-5 rounded-xl text-xs sm:text-sm"
           >
-            <PhoneCall className="w-4 h-4 sm:w-5 sm:h-5 mr-1.5 sm:mr-2 text-primary" />
-            সরাসরি কল করুন
+            <PhoneCall className="w-4 h-4 mr-1.5 text-primary" />
+            কল করুন
           </Button>
           <Button 
             onClick={handleEmailClick}

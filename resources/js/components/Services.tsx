@@ -26,12 +26,12 @@ const Services = () => {
   return (
     <section className="py-8 sm:py-20 gradient-hero">
       <div className="container mx-auto px-4 sm:px-6">
-        <div className="animate-fade-in text-center mb-6 sm:mb-16">
-          <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold mb-2 sm:mb-4">
+        <div className="animate-fade-in text-center mb-6 sm:mb-12">
+          <h2 className="text-2xl sm:text-4xl font-bold mb-2">
             {servicesData.section_title || 'আমার সেবা সমূহ'}
           </h2>
-          <p className="text-xs sm:text-lg text-muted-foreground max-w-2xl mx-auto px-2">
-            {servicesData.section_subtitle || 'আপনার বিজনেসের প্রসারে আধুনিক, দৃষ্টিনন্দন ও মানসম্মত ডিজিটাল সলিউশন'}
+          <p className="text-xs sm:text-sm text-muted-foreground max-w-xl mx-auto px-2">
+            {servicesData.section_subtitle || 'আপনার বিজনেসের জন্য নির্ভরযোগ্য ডিজিটাল সমাধান'}
           </p>
         </div>
 
@@ -68,9 +68,9 @@ const Services = () => {
                     trigger={
                       <Button 
                         variant="outline" 
-                        className="w-full justify-between hover:bg-primary hover:text-primary-foreground group/btn rounded-xl py-5"
+                        className="w-full justify-between hover:bg-primary hover:text-primary-foreground group/btn rounded-xl py-4"
                       >
-                        <span className="font-semibold text-xs sm:text-sm">কোটেশন ও খরচ হিসাব করুন</span>
+                        <span className="font-semibold text-xs sm:text-sm">খরচ হিসাব করুন</span>
                         <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                       </Button>
                     }

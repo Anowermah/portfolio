@@ -78,12 +78,12 @@ const Footer = () => {
             </Link>
 
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              {footer.bio || "প্রযুক্তিগত সকল বিষয়ে পারদর্শী একজন ক্রিয়েটিভ প্রফেশনাল। আধুনিক ও মানসম্মত ডিজিটাল সমাধান দিতে সর্বদা প্রস্তুত।"}
+              {footer.bio || "আধুনিক ওয়েব, গ্রাফিক্স ও ভিডিও এডিটিং সলিউশন।"}
             </p>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>ফ্রিল্যান্স ও রিমোট কাজের জন্য প্রস্তুত</span>
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span>নতুন কাজের জন্য প্রস্তুত</span>
             </div>
 
             {/* Social Icons */}

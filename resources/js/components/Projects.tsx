@@ -37,12 +37,12 @@ const Projects = () => {
   return (
     <section className="py-8 sm:py-20 bg-card/30 border-y border-border/40">
       <div className="container mx-auto px-4 sm:px-6">
-        <div className="text-center mb-6 sm:mb-12">
-          <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold mb-2 sm:mb-4">
-            {projectsData.section_title || 'আমার প্রজেক্ট'}
+        <div className="text-center mb-6 sm:mb-10">
+          <h2 className="text-2xl sm:text-4xl font-bold mb-2">
+            {projectsData.section_title || 'সফল প্রজেক্টসমূহ'}
           </h2>
-          <p className="text-xs sm:text-base text-muted-foreground max-w-2xl mx-auto px-2">
-            {projectsData.section_subtitle || 'ওয়েব ডেভেলপমেন্ট, গ্রাফিক্স ডিজাইন এবং ভিডিও এডিটিং এর বিভিন্ন প্রজেক্টের নমুনা'}
+          <p className="text-xs sm:text-sm text-muted-foreground max-w-xl mx-auto px-2">
+            {projectsData.section_subtitle || 'বাস্তবায়িত কিছু লাইভ প্রজেক্টের নমুনা'}
           </p>
 
           {/* Interactive Category Filter Pills (Mobile Horizontal Scrollable) */}
@@ -118,23 +118,23 @@ const Projects = () => {
                     )}
                   </div>
                   
-                  <CardHeader className="pb-3 sm:pb-4">
-                    <CardTitle className="text-lg sm:text-xl font-bold text-foreground group-hover:text-primary transition-colors">
+                  <CardHeader className="pb-2 sm:pb-3">
+                    <CardTitle className="text-base sm:text-lg font-bold text-foreground group-hover:text-primary transition-colors">
                       {project.title}
                     </CardTitle>
-                    <CardDescription className="text-sm text-muted-foreground line-clamp-3 leading-relaxed mt-1">
+                    <CardDescription className="text-xs sm:text-sm text-muted-foreground line-clamp-2 leading-relaxed mt-1">
                       {project.description}
                     </CardDescription>
                   </CardHeader>
                 </div>
                 
                 <CardContent className="pt-0">
-                  <div className="flex flex-wrap gap-1.5 mb-5">
+                  <div className="flex flex-wrap gap-1.5 mb-4">
                     {project.technologies?.map((tech, techIndex) => (
                       <Badge 
                         key={techIndex} 
                         variant="outline" 
-                        className="text-xs px-2.5 py-0.5 border-primary/20 text-primary font-normal"
+                        className="text-[11px] px-2 py-0.5 border-primary/20 text-primary font-normal"
                       >
                         {tech}
                       </Badge>
@@ -145,11 +145,11 @@ const Projects = () => {
                     <Button 
                       asChild 
                       variant="outline" 
-                      className="w-full rounded-xl hover:bg-primary hover:text-primary-foreground group/btn"
+                      className="w-full rounded-xl hover:bg-primary hover:text-primary-foreground group/btn text-xs sm:text-sm h-9"
                     >
-                      <a href={demoUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2">
-                        <span>লাইভ ওয়েবসাইট দেখুন</span>
-                        <ExternalLink className="w-4 h-4 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
+                      <a href={demoUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-1.5">
+                        <span>লাইভ দেখুন</span>
+                        <ExternalLink className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
                       </a>
                     </Button>
                   )}
