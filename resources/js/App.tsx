@@ -10,9 +10,14 @@ import { SiteSettingsProvider } from "./hooks/useSiteSettings";
 import ErrorBoundary from "./components/ErrorBoundary";
 import LoadingSpinner from "./components/LoadingSpinner";
 import ScrollToTop from "./components/ScrollToTop";
+import RouteScrollToTop from "./components/RouteScrollToTop";
 
 // Lazy loaded pages for better performance
 const Index = lazy(() => import("./pages/Index"));
+const AboutPage = lazy(() => import("./pages/AboutPage"));
+const ServicesPage = lazy(() => import("./pages/ServicesPage"));
+const ProjectsPage = lazy(() => import("./pages/ProjectsPage"));
+const ContactPage = lazy(() => import("./pages/ContactPage"));
 const PriceList = lazy(() => import("./pages/PriceList"));
 const Auth = lazy(() => import("./pages/Auth"));
 const Profile = lazy(() => import("./pages/Profile"));
@@ -46,9 +51,15 @@ const App = () => (
               <Toaster />
               <Sonner />
               <BrowserRouter>
+                <RouteScrollToTop />
                 <Suspense fallback={<PageLoader />}>
                   <Routes>
                     <Route path="/" element={<Index />} />
+                    <Route path="/about" element={<AboutPage />} />
+                    <Route path="/services" element={<ServicesPage />} />
+                    <Route path="/projects" element={<ProjectsPage />} />
+                    <Route path="/portfolio" element={<ProjectsPage />} />
+                    <Route path="/contact" element={<ContactPage />} />
                     <Route path="/pricelist" element={<PriceList />} />
                     <Route path="/pricing" element={<PriceList />} />
                     <Route path="/estimate" element={<PriceList />} />

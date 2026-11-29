@@ -112,16 +112,18 @@ const Hero = () => {
             </p>
 
             {/* Call to Actions (CTA - side-by-side on mobile) */}
-            <div className="grid grid-cols-2 sm:flex sm:flex-row items-center justify-center lg:justify-start gap-2 sm:gap-3 pt-1">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-3 pt-1">
               <Button 
-                onClick={scrollToContact}
+                asChild
                 variant="hero" 
                 size="default"
-                className="hover-lift py-3 sm:py-6 px-3 sm:px-6 text-xs sm:text-base font-bold rounded-xl sm:rounded-2xl shadow-md gap-1.5 sm:gap-2 text-primary-foreground group"
+                className="hover-lift py-3 sm:py-6 px-4 sm:px-6 text-xs sm:text-base font-bold rounded-xl sm:rounded-2xl shadow-md gap-1.5 sm:gap-2 text-primary-foreground group"
               >
-                <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                <span>{hero.btn_contact_text || "যোগাযোগ করুন"}</span>
-                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform" />
+                <Link to="/contact">
+                  <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                  <span>{hero.btn_contact_text || "যোগাযোগ করুন"}</span>
+                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
               </Button>
 
               <ProjectEstimateModal 
@@ -129,7 +131,7 @@ const Hero = () => {
                   <Button 
                     variant="outline" 
                     size="default"
-                    className="w-full hover-lift py-3 sm:py-6 px-3 sm:px-5 text-xs sm:text-base font-bold rounded-xl sm:rounded-2xl shadow-xs gap-1.5 sm:gap-2 border-emerald-500/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10"
+                    className="hover-lift py-3 sm:py-6 px-3 sm:px-5 text-xs sm:text-base font-bold rounded-xl sm:rounded-2xl shadow-xs gap-1.5 sm:gap-2 border-emerald-500/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10"
                   >
                     <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-500 animate-pulse" />
                     <span>খরচ হিসাব করুন</span>
@@ -139,12 +141,12 @@ const Hero = () => {
 
               <Button 
                 asChild
-                variant="ghost" 
+                variant="secondary" 
                 size="default"
-                className="hidden sm:inline-flex hover-lift py-6 px-4 text-sm font-semibold rounded-2xl gap-2 text-primary hover:text-primary hover:bg-primary/10"
+                className="hover-lift py-3 sm:py-6 px-3 sm:px-4 text-xs sm:text-base font-semibold rounded-xl sm:rounded-2xl gap-1.5 sm:gap-2 text-primary hover:bg-primary/10 border border-primary/20"
               >
                 <Link to="/pricelist">
-                  <Calculator className="w-4 h-4 text-primary" />
+                  <Calculator className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-primary" />
                   <span>প্রাইস লিস্ট</span>
                 </Link>
               </Button>

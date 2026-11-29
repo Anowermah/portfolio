@@ -398,46 +398,9 @@ const PriceList = () => {
             কাজের <span className="text-gradient">প্রাইস লিস্ট</span> ও ডিজাইন রিকোয়েস্ট
           </h1>
 
-          <p className="text-xs sm:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-6">
+          <p className="text-xs sm:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             স্বচ্ছ মূল্য তালিকা ও আপনার বাজেটের মধ্যে সেরা কোয়ালিটির নিশ্চয়তা। যেকোনো প্যাকেজ নির্বাচন করুন অথবা সরাসরি কাস্টম রিকোয়েস্ট ফর্ম পূরণ করুন।
           </p>
-
-          {/* Shareable Link Bar (The core requirement for client sharing) */}
-          <div className="p-3 sm:p-4 rounded-2xl bg-card/90 backdrop-blur-md border border-primary/30 shadow-md max-w-2xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div className="flex items-center gap-2 text-left w-full sm:w-auto">
-              <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                <Share2 className="w-4 h-4" />
-              </div>
-              <div className="truncate">
-                <p className="text-[11px] font-semibold text-muted-foreground">শেয়ারযোগ্য সরাসরি লিঙ্ক:</p>
-                <p className="text-xs sm:text-sm font-bold text-foreground font-mono truncate">
-                  {getShareUrl()}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
-              <Button
-                onClick={handleCopyLink}
-                variant="hero"
-                size="sm"
-                className="flex-1 sm:flex-initial rounded-xl gap-1.5 text-xs font-bold py-2.5 px-4 shadow-sm"
-              >
-                {copied ? <Check className="w-4 h-4 text-emerald-300" /> : <Copy className="w-4 h-4" />}
-                <span>{copied ? "কপি হয়েছে!" : "লিঙ্ক কপি করুন"}</span>
-              </Button>
-
-              <Button
-                onClick={handleShareWhatsApp}
-                variant="outline"
-                size="sm"
-                className="rounded-xl gap-1.5 text-xs font-semibold py-2.5 px-3 border-emerald-500/30 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10"
-              >
-                <MessageCircle className="w-4 h-4 text-emerald-500" />
-                <span className="hidden sm:inline">WhatsApp</span>
-              </Button>
-            </div>
-          </div>
         </div>
       </section>
 
