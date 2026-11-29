@@ -8,7 +8,8 @@ import {
   Shield,
   History,
   User,
-  ShoppingBag
+  ShoppingBag,
+  Calculator
 } from "lucide-react";
 import {
   Sidebar,
@@ -57,6 +58,11 @@ const adminMenuItems = [
     icon: Settings,
   },
   {
+    title: "প্যাকেজ ও রেট চার্ট",
+    url: "/admin/settings?tab=pricing",
+    icon: Calculator,
+  },
+  {
     title: "আমার প্রোফাইল",
     url: "/profile",
     icon: User,
@@ -70,9 +76,15 @@ export function AdminSidebar() {
   const currentPath = location.pathname;
   const collapsed = state === "collapsed";
 
-  const isActive = (path: string) => currentPath === path;
-  const getNavCls = ({ isActive }: { isActive: boolean }) =>
-    isActive ? "bg-primary/10 text-primary font-medium" : "hover:bg-muted/50";
+  const fullPath = location.pathname + location.search;
+  const isItemActive = (url: string) => {
+    if (url.includes('?')) {
+      return fullPath === url;
+    }
+    return location.pathname === url && (!location.search || location.search === '?tab=branding');
+  };
+  const getNavCls = (url: string) =>
+    isItemActive(url) ? "bg-primary/10 text-primary font-medium" : "hover:bg-muted/50";
 
   const handleLogout = async () => {
     try {
@@ -109,7 +121,7 @@ export function AdminSidebar() {
               {adminMenuItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild>
-                    <NavLink to={item.url} className={getNavCls}>
+                    <NavLink to={item.url} className={() => getNavCls(item.url)}>
                       <item.icon className="mr-3 h-4 w-4" />
                       {!collapsed && <span>{item.title}</span>}
                     </NavLink>

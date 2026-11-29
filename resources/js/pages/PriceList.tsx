@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import MobileFloatingBar from "@/components/MobileFloatingBar";
-import { useSiteSettings } from "@/hooks/useSiteSettings";
+import { useSiteSettings, PricingCategory, PricingPackageItem } from "@/hooks/useSiteSettings";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -36,177 +36,222 @@ import {
 import api from "@/lib/api";
 import { toast } from "sonner";
 
-interface PackageItem {
-  id: string;
-  name: string;
-  badge?: string;
-  price: string;
-  duration: string;
-  description: string;
-  features: string[];
-  recommended?: boolean;
-}
-
-const webPackages: PackageItem[] = [
+const defaultPricingCategories: PricingCategory[] = [
   {
-    id: "web-starter",
-    name: "স্টার্টার ল্যান্ডিং পেজ",
-    badge: "বাজেট ফ্রেন্ডলি",
-    price: "৳৪,৯৯৯ - ৳৭,৯৯৯",
-    duration: "৩-৫ কার্যদিবস",
-    description: "এক পেজের আকর্ষণীয় ল্যান্ডিং পেজ যা আপনার পণ্য বা ব্যক্তিগত পোর্টফোলিও উপস্থাপনে সেরা।",
-    features: [
-      "১-৩ সেকশন রেসপন্সিভ লেআউট",
-      "মোবাইল, ট্যাবলেট ও ডেস্কটপ অপ্টিমাইজড",
-      "সরাসরি WhatsApp ও কল বাটন",
-      "ফাস্ট লোডিং ও বেসিক এসইও (SEO)",
-      "কন্টাক্ট মেসেজ ফর্ম"
+    id: "web",
+    title: "ওয়েব ডেভেলপমেন্ট",
+    badge: "ওয়েব সাইট",
+    icon: "Code2",
+    packages: [
+      {
+        id: "web-starter",
+        name: "স্টার্টার ল্যান্ডিং পেজ",
+        badge: "বাজেট ফ্রেন্ডলি",
+        price: "৳৪,৯৯৯ - ৳৭,৯৯৯",
+        duration: "৩-৫ কার্যদিবস",
+        description: "এক পেজের আকর্ষণীয় ল্যান্ডিং পেজ যা আপনার পণ্য বা ব্যক্তিগত পোর্টফোলিও উপস্থাপনে সেরা।",
+        features: [
+          "১-৩ সেকশন রেসপন্সিভ লেআউট",
+          "মোবাইল, ট্যাবলেট ও ডেস্কটপ অপ্টিমাইজড",
+          "সরাসরি WhatsApp ও কল বাটন",
+          "ফাস্ট লোডিং ও বেসিক এসইও (SEO)",
+          "কন্টাক্ট মেসেজ ফর্ম"
+        ],
+        recommended: false
+      },
+      {
+        id: "web-business",
+        name: "স্ট্যান্ডার্ড বিজনেস সাইট",
+        badge: "সবচেয়ে জনপ্রিয় ⭐",
+        price: "৳১১,৯৯৯ - ৳১৭,৯৯৯",
+        duration: "৭-১০ কার্যদিবস",
+        recommended: true,
+        description: "যেকোনো প্রতিষ্ঠান, এজেন্সি বা ব্র্যান্ডের জন্য পূর্ণাঙ্গ ডায়নামিক ওয়েবসাইট।",
+        features: [
+          "৫-৮ পেজ কমপ্লিট বিজনেস ওয়েবসাইট",
+          "কাস্টম আধুনিক UI/UX ইন্টারফেস",
+          "সার্ভিস, পোর্টফোলিও ও রিভিউ সেকশন",
+          "অ্যাডমিন প্যানেল দিয়ে কন্টেন্ট পরিবর্তন",
+          "অনলাইন কোটেশন ও মেসেজ সিস্টেম",
+          "ফ্রি ১ মাসের টেকনিক্যাল সাপোর্ট"
+        ]
+      },
+      {
+        id: "web-ecommerce",
+        name: "ই-কমার্স ও কাস্টম ওয়েব অ্যাপ",
+        badge: "ফুল প্রফেশনাল",
+        price: "৳২৪,৯৯৯+",
+        duration: "১৫-২৫ কার্যদিবস",
+        description: "অনলাইন স্টোর, ডিজিটাল মার্কেটপ্লেস বা পেমেন্ট সিস্টেমযুক্ত কাস্টম ওয়েব প্ল্যাটফর্ম।",
+        features: [
+          "আনলিমিটেড প্রোডাক্ট ও ক্যাটাগরি ম্যানেজমেন্ট",
+          "বিকাশ, নগদ ও কার্ড পেমেন্ট গেটওয়ে",
+          "কাস্টমার অর্ডার ও ইনভয়েস ট্র্যাকিং",
+          "অ্যাডমিন কন্ট্রোল হাব ও ক্লায়েন্ট ড্যাশবোর্ড",
+          "স্পিড ও ডেটাবেজ হাই-পারফরম্যান্স অপ্টিমাইজেশন",
+          "ফ্রি ৩ মাসের টেকনিক্যাল মেইনটেন্যান্স"
+        ],
+        recommended: false
+      }
     ]
   },
   {
-    id: "web-business",
-    name: "স্ট্যান্ডার্ড বিজনেস সাইট",
-    badge: "সবচেয়ে জনপ্রিয় ⭐",
-    price: "৳১১,৯৯৯ - ৳১৭,৯৯৯",
-    duration: "৭-১০ কার্যদিবস",
-    recommended: true,
-    description: "যেকোনো প্রতিষ্ঠান, এজেন্সি বা ব্র্যান্ডের জন্য পূর্ণাঙ্গ ডায়নামিক ওয়েবসাইট।",
-    features: [
-      "৫-৮ পেজ কমপ্লিট বিজনেস ওয়েবসাইট",
-      "কাস্টম আধুনিক UI/UX ইন্টারফেস",
-      "সার্ভিস, পোর্টফোলিও ও রিভিউ সেকশন",
-      "অ্যাডমিন প্যানেল দিয়ে কন্টেন্ট পরিবর্তন",
-      "অনলাইন কোটেশন ও মেসেজ সিস্টেম",
-      "ফ্রি ১ মাসের টেকনিক্যাল সাপোর্ট"
+    id: "design",
+    title: "গ্রাফিক্স ও UI/UX ডিজাইন",
+    badge: "ডিজাইন",
+    icon: "Palette",
+    packages: [
+      {
+        id: "design-logo",
+        name: "লোগো ও ব্র্যান্ড আইডেন্টিটি",
+        badge: "ব্র্যান্ড স্টার্টআপ",
+        price: "৳২,৪৯৯ - ৳৪,৯৯৯",
+        duration: "২-৩ দিন",
+        description: "আপনার ব্যবসার জন্য অর্থবহ, আধুনিক ও স্মরণীয় ইউনিক লোগো ডিজাইন।",
+        features: [
+          "৩টি ভিন্ন ভিন্ন ইউনিক কনসেপ্ট",
+          "আনলিমিটেড রিভিশন সুবিধা",
+          "হাই-রেজুলেশন ভেক্টর ফাইল (AI, EPS, SVG)",
+          "স্বচ্ছ ব্যাকগ্রাউন্ড PNG ও প্রিন্ট-রেডি PDF",
+          "সোশ্যাল মিডিয়া প্রোফাইল সাইজ কিট"
+        ],
+        recommended: false
+      },
+      {
+        id: "design-social",
+        name: "সোশ্যাল মিডিয়া ব্র্যান্ডিং কিট",
+        badge: "বেস্ট সেলার 🔥",
+        price: "৳৩,৯৯৯ - ৳৬,৯৯৯",
+        duration: "৩-৫ দিন",
+        recommended: true,
+        description: "ফেসবুক, ইনস্টাগ্রাম ও লিঙ্কডইনের জন্য আকর্ষণীয় পোস্ট ও ব্যানার ডিজাইন প্যাকেজ।",
+        features: [
+          "১০-১৫টি প্রিমিয়াম সোশ্যাল পোস্ট/অ্যাড ব্যানার",
+          "ফেসবুক ও ইউটিউব কভার আর্ট",
+          "ব্র্যান্ড কালার গাইড ও ফন্ট কনসিস্টেন্সি",
+          "বিজ্ঞাপন (Facebook Ads) উপযোগী ফরম্যাট",
+          "সোর্স ফাইল ও দ্রুত ডেলিভারি"
+        ]
+      },
+      {
+        id: "design-uiux",
+        name: "ওয়েবসাইট ও অ্যাপ UI/UX",
+        badge: "প্রো লেভেল",
+        price: "৳৭,৯৯৯ - ৳১৪,৯৯৯",
+        duration: "৫-৮ দিন",
+        description: "ফিগমা (Figma)-তে তৈরি ইন্টারেক্টিভ ও নিখুঁত ইউজার এক্সপেরিয়েন্স ডিজাইন।",
+        features: [
+          "পূর্ণাঙ্গ আধুনিক ফিগমা (Figma) প্রোটোটাইপ",
+          "পিক্সেল-পারফেক্ট মোবাইল ও ডেস্কটপ ভিউ",
+          "ডিজাইন সিস্টেম, কম্পোনেন্ট ও আইকন বান্ডেল",
+          "ডেভেলপারদের জন্য প্রস্তুত হ্যান্ডঅফ গাইড",
+          "ইউজার-ফ্রেন্ডলি নেভিগেশন ও অ্যানিমেশন ফ্লো"
+        ],
+        recommended: false
+      }
     ]
   },
   {
-    id: "web-ecommerce",
-    name: "ই-কমার্স ও কাস্টম ওয়েব অ্যাপ",
-    badge: "ফুল প্রফেশনাল",
-    price: "৳২৪,৯৯৯+",
-    duration: "১৫-২৫ কার্যদিবস",
-    description: "অনলাইন স্টোর, ডিজিটাল মার্কেটপ্লেস বা পেমেন্ট সিস্টেমযুক্ত কাস্টম ওয়েব প্ল্যাটফর্ম।",
-    features: [
-      "আনলিমিটেড প্রোডাক্ট ও ক্যাটাগরি ম্যানেজমেন্ট",
-      "বিকাশ, নগদ ও কার্ড পেমেন্ট গেটওয়ে",
-      "কাস্টমার অর্ডার ও ইনভয়েস ট্র্যাকিং",
-      "অ্যাডমিন কন্ট্রোল হাব ও ক্লায়েন্ট ড্যাশবোর্ড",
-      "স্পিড ও ডেটাবেজ হাই-পারফরম্যান্স অপ্টিমাইজেশন",
-      "ফ্রি ৩ মাসের টেকনিক্যাল মেইনটেন্যান্স"
+    id: "video",
+    title: "ভিডিও এডিটিং ও মোশন",
+    badge: "ভিডিও",
+    icon: "Video",
+    packages: [
+      {
+        id: "video-shorts",
+        name: "রিলস ও শর্টস প্যাকেজ",
+        badge: "ভাইরাল গ্রোথ",
+        price: "৳৯৯৯ - ৳১,৭৯৯ / ভিডিও",
+        duration: "২৪-৪৮ ঘণ্টা",
+        description: "ইনস্টাগ্রাম রিলস, ফেসবুক ও টিকটকের জন্য আকর্ষণীয় ও এনগেজিং ভার্টিক্যাল ভিডিও।",
+        features: [
+          "সিনেমাটিক হুক্স ও দ্রুত কাট এডিটিং",
+          "বাংলা ও ইংরেজি ট্রেন্ডি অটো-ক্যাপশন",
+          "সাউন্ড এফেক্টস ও ব্যাকগ্রাউন্ড অডিও",
+          "কালার এনহ্যান্সমেন্ট ও হাই-কোয়ালিটি এক্সপোর্ট",
+          "বাল্ক (৫+ ভিডিও) অর্ডারে বিশেষ ছাড়"
+        ],
+        recommended: false
+      },
+      {
+        id: "video-youtube",
+        name: "ইউটিউব ও ব্লগ ভিডিও এডিটিং",
+        badge: "কনটেন্ট ক্রিয়েটর 🎥",
+        price: "৳২,৯৯৯ - ৳৪,৯৯৯ / ভিডিও",
+        duration: "২-৩ দিন",
+        recommended: true,
+        description: "ইউটিউব টিউটোরিয়াল, ভ্লগ, পডকাস্ট বা রিভিউ ভিডিওর নিখুঁত ও প্রোফেশনাল এডিটিং।",
+        features: [
+          "মাল্টি-ক্যামেরা সিনক্রোনাইজেশন ও নয়েজ রিমুভাল",
+          "কালার গ্রেডিং ও লাইটিং কারেকশন",
+          "B-Roll, লোয়ার-থার্ড ও প্রাসঙ্গিক গ্রাফিক্স",
+          "এঙ্গেজিং ট্রানজিশন ও সাউন্ড ডিজাইন",
+          "4K বা 1080p ফুল HD মাস্টার ফাইল"
+        ]
+      },
+      {
+        id: "video-commercial",
+        name: "কমার্শিয়াল ও মোশন প্রোমো",
+        badge: "বিজ্ঞাপন স্পেশাল",
+        price: "৳৫,৯৯৯ - ৳১১,৯৯৯",
+        duration: "৩-৫ দিন",
+        description: "পণ্য বা সেবার বিজ্ঞাপনের জন্য মোশন গ্রাফিক্স ও আকর্ষণীয় সিনেমাটিক ভিডিও।",
+        features: [
+          "মোশন গ্রাফিক্স ও লোগো অ্যানিমেশন",
+          "ভয়েসওভার সিনক্রোনাইজেশন ও স্টোরিটেলিং",
+          "সোশ্যাল মিডিয়া স্পনসরড বিজ্ঞাপনের জন্য অপ্টিমাইজড",
+          "হাই-ইমপ্যাক্ট ভিজ্যুয়াল এফেক্টস",
+          "আনলিমিটেড রিভিশন"
+        ],
+        recommended: false
+      }
     ]
   }
 ];
 
-const designPackages: PackageItem[] = [
-  {
-    id: "design-logo",
-    name: "লোগো ও ব্র্যান্ড আইডেন্টিটি",
-    badge: "ব্র্যান্ড স্টার্টআপ",
-    price: "৳২,৪৯৯ - ৳৪,৯৯৯",
-    duration: "২-৩ দিন",
-    description: "আপনার ব্যবসার জন্য অর্থবহ, আধুনিক ও স্মরণীয় ইউনিক লোগো ডিজাইন।",
-    features: [
-      "৩টি ভিন্ন ভিন্ন ইউনিক কনসেপ্ট",
-      "আনলিমিটেড রিভিশন সুবিধা",
-      "হাই-রেজুলেশন ভেক্টর ফাইল (AI, EPS, SVG)",
-      "স্বচ্ছ ব্যাকগ্রাউন্ড PNG ও প্রিন্ট-রেডি PDF",
-      "সোশ্যাল মিডিয়া প্রোফাইল সাইজ কিট"
-    ]
-  },
-  {
-    id: "design-social",
-    name: "সোশ্যাল মিডিয়া ব্র্যান্ডিং কিট",
-    badge: "বেস্ট সেলার 🔥",
-    price: "৳৩,৯৯৯ - ৳৬,৯৯৯",
-    duration: "৩-৫ দিন",
-    recommended: true,
-    description: "ফেসবুক, ইনস্টাগ্রাম ও লিঙ্কডইনের জন্য আকর্ষণীয় পোস্ট ও ব্যানার ডিজাইন প্যাকেজ।",
-    features: [
-      "১০-১৫টি প্রিমিয়াম সোশ্যাল পোস্ট/অ্যাড ব্যানার",
-      "ফেসবুক ও ইউটিউব কভার আর্ট",
-      "ব্র্যান্ড কালার গাইড ও ফন্ট কনসিস্টেন্সি",
-      "বিজ্ঞাপন (Facebook Ads) উপযোগী ফরম্যাট",
-      "সোর্স ফাইল ও দ্রুত ডেলিভারি"
-    ]
-  },
-  {
-    id: "design-uiux",
-    name: "ওয়েবসাইট ও অ্যাপ UI/UX",
-    badge: "প্রো লেভেল",
-    price: "৳৭,৯৯৯ - ৳১৪,৯৯৯",
-    duration: "৫-৮ দিন",
-    description: "ফিগমা (Figma)-তে তৈরি ইন্টারেক্টিভ ও নিখুঁত ইউজার এক্সপেরিয়েন্স ডিজাইন।",
-    features: [
-      "পূর্ণাঙ্গ আধুনিক ফিগমা (Figma) প্রোটোটাইপ",
-      "পিক্সেল-পারফেক্ট মোবাইল ও ডেস্কটপ ভিউ",
-      "ডিজাইন সিস্টেম, কম্পোনেন্ট ও আইকন বান্ডেল",
-      "ডেভেলপারদের জন্য প্রস্তুত হ্যান্ডঅফ গাইড",
-      "ইউজার-ফ্রেন্ডলি নেভিগেশন ও অ্যানিমেশন ফ্লো"
-    ]
-  }
-];
-
-const videoPackages: PackageItem[] = [
-  {
-    id: "video-shorts",
-    name: "রিলস ও শর্টস প্যাকেজ",
-    badge: "ভাইরাল গ্রোথ",
-    price: "৳৯৯৯ - ৳১,৭৯৯ / ভিডিও",
-    duration: "২৪-৪৮ ঘণ্টা",
-    description: "ইনস্টাগ্রাম রিলস, ফেসবুক ও টিকটকের জন্য আকর্ষণীয় ও এনগেজিং ভার্টিক্যাল ভিডিও।",
-    features: [
-      "সিনেমাটিক হুক্স ও দ্রুত কাট এডিটিং",
-      "বাংলা ও ইংরেজি ট্রেন্ডি অটো-ক্যাপশন",
-      "সাউন্ড এফেক্টস ও ব্যাকগ্রাউন্ড অডিও",
-      "কালার এনহ্যান্সমেন্ট ও হাই-কোয়ালিটি এক্সপোর্ট",
-      "বাল্ক (৫+ ভিডিও) অর্ডারে বিশেষ ছাড়"
-    ]
-  },
-  {
-    id: "video-youtube",
-    name: "ইউটিউব ও ব্লগ ভিডিও এডিটিং",
-    badge: "কনটেন্ট ক্রিয়েটর 🎥",
-    price: "৳২,৯৯৯ - ৳৪,৯৯৯ / ভিডিও",
-    duration: "২-৩ দিন",
-    recommended: true,
-    description: "ইউটিউব টিউটোরিয়াল, ভ্লগ, পডকাস্ট বা রিভিউ ভিডিওর নিখুঁত ও প্রোফেশনাল এডিটিং।",
-    features: [
-      "মাল্টি-ক্যামেরা সিনক্রোনাইজেশন ও নয়েজ রিমুভাল",
-      "কালার গ্রেডিং ও লাইটিং কারেকশন",
-      "B-Roll, লোয়ার-থার্ড ও প্রাসঙ্গিক গ্রাফিক্স",
-      "এঙ্গেজিং ট্রানজিশন ও সাউন্ড ডিজাইন",
-      "4K বা 1080p ফুল HD মাস্টার ফাইল"
-    ]
-  },
-  {
-    id: "video-commercial",
-    name: "কমার্শিয়াল ও মোশন প্রোমো",
-    badge: "বিজ্ঞাপন স্পেশাল",
-    price: "৳৫,৯৯৯ - ৳১১,৯৯৯",
-    duration: "৩-৫ দিন",
-    description: "পণ্য বা সেবার বিজ্ঞাপনের জন্য মোশন গ্রাফিক্স ও আকর্ষণীয় সিনেমাটিক ভিডিও।",
-    features: [
-      "মোশন গ্রাফিক্স ও লোগো অ্যানিমেশন",
-      "ভয়েসওভার সিনক্রোনাইজেশন ও স্টোরিটেলিং",
-      "সোশ্যাল মিডিয়া স্পনসরড বিজ্ঞাপনের জন্য অপ্টিমাইজড",
-      "হাই-ইমপ্যাক্ট ভিজ্যুয়াল এফেক্টস",
-      "আনলিমিটেড রিভিশন"
-    ]
-  }
-];
+const getCategoryColor = (catId: string, idx: number) => {
+  if (catId === 'web' || idx % 3 === 0) return {
+    primaryText: 'text-primary',
+    borderRecommended: 'border-primary shadow-primary/10 ring-1 ring-primary/40',
+    badgeRecommended: 'bg-primary text-primary-foreground',
+    buttonRecommended: 'hero' as const,
+    checkIcon: 'text-primary'
+  };
+  if (catId === 'design' || idx % 3 === 1) return {
+    primaryText: 'text-purple-600 dark:text-purple-400',
+    borderRecommended: 'border-purple-500 shadow-purple-500/10 ring-1 ring-purple-500/40',
+    badgeRecommended: 'bg-purple-600 text-white',
+    buttonRecommended: 'default' as const,
+    checkIcon: 'text-purple-500'
+  };
+  return {
+    primaryText: 'text-pink-600 dark:text-pink-400',
+    borderRecommended: 'border-pink-500 shadow-pink-500/10 ring-1 ring-pink-500/40',
+    badgeRecommended: 'bg-pink-600 text-white',
+    buttonRecommended: 'default' as const,
+    checkIcon: 'text-pink-500'
+  };
+};
 
 const PriceList = () => {
   const { settings } = useSiteSettings();
   const contact = settings.contact;
 
+  const categories: PricingCategory[] = (settings.pricing?.categories && settings.pricing.categories.length > 0)
+    ? settings.pricing.categories
+    : defaultPricingCategories;
+
+  const sectionBadge = settings.pricing?.section_badge || "অফিসিয়াল মূল্য তালিকা ও প্রজেক্ট রিকোয়েস্ট হাব";
+  const sectionTitle = settings.pricing?.section_title || "সেবা ভিত্তিক প্রাইস প্যাকেজসমূহ";
+  const sectionSubtitle = settings.pricing?.section_subtitle || "আপনার প্রয়োজনীয় সেবা বেছে নিন এবং ১-ক্লিকে রিকোয়েস্ট তৈরি করুন";
+
   const rawPhone = contact?.whatsapp || contact?.phone || "8801777028791";
   const cleanPhone = rawPhone.replace(/[^0-9]/g, '');
 
   // Form State
-  const [selectedService, setSelectedService] = useState("ওয়েব ডেভেলপমেন্ট");
-  const [selectedPackage, setSelectedPackage] = useState("স্ট্যান্ডার্ড বিজনেস সাইট");
-  const [budgetRange, setBudgetRange] = useState("৳১০,০০০ - ৳২০,০০০");
+  const [selectedService, setSelectedService] = useState(categories[0]?.title || "ওয়েব ডেভেলপমেন্ট");
+  const [selectedPackage, setSelectedPackage] = useState(categories[0]?.packages?.[0]?.name || "স্ট্যান্ডার্ড বিজনেস সাইট");
+  const [budgetRange, setBudgetRange] = useState(categories[0]?.packages?.[0]?.price || "৳১০,০০০ - ৳২০,০০০");
   const [projectName, setProjectName] = useState("");
   const [description, setDescription] = useState("");
   const [clientName, setClientName] = useState("");
@@ -401,222 +446,101 @@ const PriceList = () => {
         <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
           <div className="text-center mb-6 sm:mb-10">
             <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-1.5">
-              সেবা ভিত্তিক প্রাইস প্যাকেজসমূহ
+              {sectionTitle}
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground">
-              আপনার প্রয়োজনীয় সেবা বেছে নিন এবং ১-ক্লিকে রিকোয়েস্ট তৈরি করুন
+              {sectionSubtitle}
             </p>
           </div>
 
-          <Tabs defaultValue="web" className="space-y-6 sm:space-y-8">
+          <Tabs defaultValue={categories[0]?.id || "web"} className="space-y-6 sm:space-y-8">
             <div className="flex justify-center">
-              <TabsList className="grid grid-cols-3 max-w-md w-full h-12 p-1 rounded-2xl bg-muted/60 border border-border">
-                <TabsTrigger value="web" className="rounded-xl gap-1.5 text-xs sm:text-sm font-semibold">
-                  <Code2 className="w-4 h-4" />
-                  <span>ওয়েব সাইট</span>
-                </TabsTrigger>
-                <TabsTrigger value="design" className="rounded-xl gap-1.5 text-xs sm:text-sm font-semibold">
-                  <Palette className="w-4 h-4" />
-                  <span>ডিজাইন</span>
-                </TabsTrigger>
-                <TabsTrigger value="video" className="rounded-xl gap-1.5 text-xs sm:text-sm font-semibold">
-                  <Video className="w-4 h-4" />
-                  <span>ভিডিও</span>
-                </TabsTrigger>
+              <TabsList className="inline-flex max-w-xl w-full h-12 p-1 rounded-2xl bg-muted/60 border border-border overflow-x-auto justify-center">
+                {categories.map((cat, idx) => (
+                  <TabsTrigger key={cat.id || idx} value={cat.id} className="rounded-xl gap-1.5 text-xs sm:text-sm font-semibold flex-1">
+                    {cat.id === 'web' ? <Code2 className="w-4 h-4" /> :
+                     cat.id === 'design' ? <Palette className="w-4 h-4" /> :
+                     cat.id === 'video' ? <Video className="w-4 h-4" /> :
+                     <Layers className="w-4 h-4" />}
+                    <span>{cat.badge || cat.title}</span>
+                  </TabsTrigger>
+                ))}
               </TabsList>
             </div>
 
-            {/* TAB 1: WEB DEVELOPMENT */}
-            <TabsContent value="web" className="animate-fade-in space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
-                {webPackages.map((pkg) => (
-                  <Card 
-                    key={pkg.id} 
-                    className={`gradient-card border transition-all duration-300 rounded-2xl flex flex-col justify-between overflow-hidden relative shadow-sm hover:shadow-md ${
-                      pkg.recommended ? "border-primary shadow-primary/10 ring-1 ring-primary/40" : "border-border/80"
-                    }`}
-                  >
-                    {pkg.badge && (
-                      <div className="absolute top-3 right-3">
-                        <Badge 
-                          variant={pkg.recommended ? "default" : "secondary"} 
-                          className="text-[10px] sm:text-xs font-semibold px-2 py-0.5"
-                        >
-                          {pkg.badge}
-                        </Badge>
-                      </div>
-                    )}
-
-                    <CardHeader className="pb-3 sm:pb-4">
-                      <CardTitle className="text-lg sm:text-xl font-bold text-foreground">
-                        {pkg.name}
-                      </CardTitle>
-                      <div className="pt-2">
-                        <span className="text-xl sm:text-2xl font-black text-primary font-mono">
-                          {pkg.price}
-                        </span>
-                        <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-1">
-                          <Clock className="w-3.5 h-3.5 text-emerald-500" />
-                          <span>ডেলিভারি: {pkg.duration}</span>
-                        </div>
-                      </div>
-                      <CardDescription className="text-xs text-muted-foreground mt-2 leading-relaxed">
-                        {pkg.description}
-                      </CardDescription>
-                    </CardHeader>
-
-                    <CardContent className="space-y-4 pt-0">
-                      <div className="space-y-2 border-t border-border/60 pt-3">
-                        <p className="text-[11px] font-bold text-foreground uppercase tracking-wider">প্যাকেজে অন্তর্ভুক্ত:</p>
-                        {pkg.features.map((feat, idx) => (
-                          <div key={idx} className="flex items-start gap-2 text-xs text-foreground/90">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
-                            <span>{feat}</span>
-                          </div>
-                        ))}
-                      </div>
-
-                      <Button
-                        onClick={() => handleSelectPackageToForm("ওয়েব ডেভেলপমেন্ট", pkg.name, pkg.price)}
-                        variant={pkg.recommended ? "hero" : "outline"}
-                        className="w-full rounded-xl gap-2 font-bold text-xs py-2.5 mt-2"
+            {categories.map((cat, cIdx) => {
+              const colors = getCategoryColor(cat.id, cIdx);
+              return (
+                <TabsContent key={cat.id || cIdx} value={cat.id} className="animate-fade-in space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+                    {(cat.packages || []).map((pkg) => (
+                      <Card 
+                        key={pkg.id} 
+                        className={`gradient-card border transition-all duration-300 rounded-2xl flex flex-col justify-between overflow-hidden relative shadow-sm hover:shadow-md ${
+                          pkg.recommended ? colors.borderRecommended : "border-border/80"
+                        }`}
                       >
-                        <span>এই প্যাকেজটি বেছে নিন</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Button>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </TabsContent>
-
-            {/* TAB 2: GRAPHICS & UI/UX */}
-            <TabsContent value="design" className="animate-fade-in space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
-                {designPackages.map((pkg) => (
-                  <Card 
-                    key={pkg.id} 
-                    className={`gradient-card border transition-all duration-300 rounded-2xl flex flex-col justify-between overflow-hidden relative shadow-sm hover:shadow-md ${
-                      pkg.recommended ? "border-purple-500 shadow-purple-500/10 ring-1 ring-purple-500/40" : "border-border/80"
-                    }`}
-                  >
-                    {pkg.badge && (
-                      <div className="absolute top-3 right-3">
-                        <Badge 
-                          variant={pkg.recommended ? "default" : "secondary"} 
-                          className={`text-[10px] sm:text-xs font-semibold px-2 py-0.5 ${pkg.recommended ? "bg-purple-600" : ""}`}
-                        >
-                          {pkg.badge}
-                        </Badge>
-                      </div>
-                    )}
-
-                    <CardHeader className="pb-3 sm:pb-4">
-                      <CardTitle className="text-lg sm:text-xl font-bold text-foreground">
-                        {pkg.name}
-                      </CardTitle>
-                      <div className="pt-2">
-                        <span className="text-xl sm:text-2xl font-black text-purple-600 dark:text-purple-400 font-mono">
-                          {pkg.price}
-                        </span>
-                        <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-1">
-                          <Clock className="w-3.5 h-3.5 text-emerald-500" />
-                          <span>ডেলিভারি: {pkg.duration}</span>
-                        </div>
-                      </div>
-                      <CardDescription className="text-xs text-muted-foreground mt-2 leading-relaxed">
-                        {pkg.description}
-                      </CardDescription>
-                    </CardHeader>
-
-                    <CardContent className="space-y-4 pt-0">
-                      <div className="space-y-2 border-t border-border/60 pt-3">
-                        <p className="text-[11px] font-bold text-foreground uppercase tracking-wider">প্যাকেজে অন্তর্ভুক্ত:</p>
-                        {pkg.features.map((feat, idx) => (
-                          <div key={idx} className="flex items-start gap-2 text-xs text-foreground/90">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-purple-500 shrink-0 mt-0.5" />
-                            <span>{feat}</span>
+                        {pkg.badge && (
+                          <div className="absolute top-3 right-3">
+                            <Badge 
+                              variant={pkg.recommended ? "default" : "secondary"} 
+                              className={`text-[10px] sm:text-xs font-semibold px-2 py-0.5 ${pkg.recommended ? colors.badgeRecommended : ""}`}
+                            >
+                              {pkg.badge}
+                            </Badge>
                           </div>
-                        ))}
-                      </div>
+                        )}
 
-                      <Button
-                        onClick={() => handleSelectPackageToForm("গ্রাফিক্স ও UI/UX ডিজাইন", pkg.name, pkg.price)}
-                        variant={pkg.recommended ? "default" : "outline"}
-                        className={`w-full rounded-xl gap-2 font-bold text-xs py-2.5 mt-2 ${pkg.recommended ? "bg-purple-600 hover:bg-purple-700 text-white" : ""}`}
-                      >
-                        <span>এই প্যাকেজটি বেছে নিন</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Button>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </TabsContent>
-
-            {/* TAB 3: VIDEO EDITING */}
-            <TabsContent value="video" className="animate-fade-in space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
-                {videoPackages.map((pkg) => (
-                  <Card 
-                    key={pkg.id} 
-                    className={`gradient-card border transition-all duration-300 rounded-2xl flex flex-col justify-between overflow-hidden relative shadow-sm hover:shadow-md ${
-                      pkg.recommended ? "border-pink-500 shadow-pink-500/10 ring-1 ring-pink-500/40" : "border-border/80"
-                    }`}
-                  >
-                    {pkg.badge && (
-                      <div className="absolute top-3 right-3">
-                        <Badge 
-                          variant={pkg.recommended ? "default" : "secondary"} 
-                          className={`text-[10px] sm:text-xs font-semibold px-2 py-0.5 ${pkg.recommended ? "bg-pink-600" : ""}`}
-                        >
-                          {pkg.badge}
-                        </Badge>
-                      </div>
-                    )}
-
-                    <CardHeader className="pb-3 sm:pb-4">
-                      <CardTitle className="text-lg sm:text-xl font-bold text-foreground">
-                        {pkg.name}
-                      </CardTitle>
-                      <div className="pt-2">
-                        <span className="text-xl sm:text-2xl font-black text-pink-600 dark:text-pink-400 font-mono">
-                          {pkg.price}
-                        </span>
-                        <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-1">
-                          <Clock className="w-3.5 h-3.5 text-emerald-500" />
-                          <span>ডেলিভারি: {pkg.duration}</span>
-                        </div>
-                      </div>
-                      <CardDescription className="text-xs text-muted-foreground mt-2 leading-relaxed">
-                        {pkg.description}
-                      </CardDescription>
-                    </CardHeader>
-
-                    <CardContent className="space-y-4 pt-0">
-                      <div className="space-y-2 border-t border-border/60 pt-3">
-                        <p className="text-[11px] font-bold text-foreground uppercase tracking-wider">প্যাকেজে অন্তর্ভুক্ত:</p>
-                        {pkg.features.map((feat, idx) => (
-                          <div key={idx} className="flex items-start gap-2 text-xs text-foreground/90">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-pink-500 shrink-0 mt-0.5" />
-                            <span>{feat}</span>
+                        <CardHeader className="pb-3 sm:pb-4">
+                          <CardTitle className="text-lg sm:text-xl font-bold text-foreground">
+                            {pkg.name}
+                          </CardTitle>
+                          <div className="pt-2">
+                            <span className={`text-xl sm:text-2xl font-black ${colors.primaryText} font-mono`}>
+                              {pkg.price}
+                            </span>
+                            {pkg.duration && (
+                              <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-1">
+                                <Clock className="w-3.5 h-3.5 text-emerald-500" />
+                                <span>ডেলিভারি: {pkg.duration}</span>
+                              </div>
+                            )}
                           </div>
-                        ))}
-                      </div>
+                          <CardDescription className="text-xs text-muted-foreground mt-2 leading-relaxed">
+                            {pkg.description}
+                          </CardDescription>
+                        </CardHeader>
 
-                      <Button
-                        onClick={() => handleSelectPackageToForm("ভিডিও এডিটিং", pkg.name, pkg.price)}
-                        variant={pkg.recommended ? "default" : "outline"}
-                        className={`w-full rounded-xl gap-2 font-bold text-xs py-2.5 mt-2 ${pkg.recommended ? "bg-pink-600 hover:bg-pink-700 text-white" : ""}`}
-                      >
-                        <span>এই প্যাকেজটি বেছে নিন</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Button>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </TabsContent>
+                        <CardContent className="space-y-4 pt-0">
+                          {pkg.features && pkg.features.length > 0 && (
+                            <div className="space-y-2 border-t border-border/60 pt-3">
+                              <p className="text-[11px] font-bold text-foreground uppercase tracking-wider">প্যাকেজে অন্তর্ভুক্ত:</p>
+                              {pkg.features.filter(Boolean).map((feat, idx) => (
+                                <div key={idx} className="flex items-start gap-2 text-xs text-foreground/90">
+                                  <CheckCircle2 className={`w-3.5 h-3.5 ${colors.checkIcon} shrink-0 mt-0.5`} />
+                                  <span>{feat}</span>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+
+                          <Button
+                            onClick={() => handleSelectPackageToForm(cat.title, pkg.name, pkg.price)}
+                            variant={pkg.recommended ? "default" : "outline"}
+                            className={`w-full rounded-xl gap-2 font-bold text-xs py-2.5 mt-2 ${
+                              pkg.recommended ? (cat.id === 'web' ? 'bg-primary text-primary-foreground hover:bg-primary/90' : cat.id === 'design' ? 'bg-purple-600 hover:bg-purple-700 text-white' : 'bg-pink-600 hover:bg-pink-700 text-white') : ''
+                            }`}
+                          >
+                            <span>এই প্যাকেজটি বেছে নিন</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </Button>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </TabsContent>
+              );
+            })}
           </Tabs>
         </div>
       </section>
@@ -676,13 +600,21 @@ const PriceList = () => {
                       <Label className="text-xs font-semibold">সেবার ধরন</Label>
                       <select 
                         value={selectedService}
-                        onChange={e => setSelectedService(e.target.value)}
-                        className="w-full h-10 px-3 rounded-xl border border-border bg-background text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
+                        onChange={e => {
+                          const newService = e.target.value;
+                          setSelectedService(newService);
+                          const matchingCat = categories.find(c => c.title === newService);
+                          if (matchingCat && matchingCat.packages && matchingCat.packages.length > 0) {
+                            setSelectedPackage(matchingCat.packages[0].name);
+                            setBudgetRange(matchingCat.packages[0].price);
+                          }
+                        }}
+                        className="w-full h-10 px-3 rounded-xl border border-border bg-background text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 font-medium"
                       >
-                        <option value="ওয়েব ডেভেলপমেন্ট">ওয়েব ডেভেলপমেন্ট</option>
-                        <option value="গ্রাফিক্স ও UI/UX ডিজাইন">গ্রাফিক্স ও UI/UX ডিজাইন</option>
-                        <option value="ভিডিও এডিটিং">ভিডিও এডিটিং</option>
-                        <option value="অল-ইন-ওয়ান কম্বো প্যাকেজ">অল-ইন-ওয়ান কম্বো প্যাকেজ</option>
+                        {categories.map((c, i) => (
+                          <option key={c.id || i} value={c.title}>{c.title}</option>
+                        ))}
+                        <option value="কাস্টম কম্বো প্রজেক্ট">কাস্টম কম্বো প্রজেক্ট</option>
                       </select>
                     </div>
 

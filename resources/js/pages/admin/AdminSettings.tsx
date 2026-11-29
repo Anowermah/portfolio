@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -23,9 +24,13 @@ import {
   CheckCircle2,
   Loader2,
   Upload,
-  Image as ImageIcon
+  Image as ImageIcon,
+  Calculator,
+  Clock,
+  Star,
+  Tag
 } from 'lucide-react';
-import { useSiteSettings, AllSettings } from '@/hooks/useSiteSettings';
+import { useSiteSettings, AllSettings, PricingPackageItem, PricingCategory } from '@/hooks/useSiteSettings';
 
 interface ImageUploaderProps {
   label: string;
@@ -151,6 +156,8 @@ const ImageUploader = ({ label, value, onChange, placeholder, description, onSav
 };
 
 const AdminSettings = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const currentTab = searchParams.get('tab') || 'branding';
   const { settings: initialSettings, loading: initialLoading, saveSettings } = useSiteSettings();
   const [form, setForm] = useState<AllSettings>(initialSettings);
   const [saving, setSaving] = useState(false);
@@ -362,6 +369,164 @@ const AdminSettings = () => {
     }));
   };
 
+  // Pricing state & handlers
+  const [activePricingCat, setActivePricingCat] = useState(0);
+
+  const handlePricingSectionChange = (field: string, value: any) => {
+    setForm(prev => ({
+      ...prev,
+      pricing: {
+        ...(prev.pricing || {
+          section_badge: 'কাজের সঠিক মূল্য তালিকা',
+          section_title: 'সেবা ভিত্তিক প্রাইস প্যাকেজসমূহ',
+          section_subtitle: 'আপনার প্রয়োজনীয় সেবা বেছে নিন এবং ১-ক্লিকে রিকোয়েস্ট তৈরি করুন',
+          categories: []
+        }),
+        [field]: value
+      }
+    }));
+  };
+
+  const handleAddPricingCategory = () => {
+    const newCatId = `cat_${Date.now()}`;
+    setForm(prev => {
+      const currentCats = prev.pricing?.categories ? [...prev.pricing.categories] : [];
+      const newCat: PricingCategory = {
+        id: newCatId,
+        title: 'নতুন ক্যাটাগরি',
+        badge: 'সার্ভিস',
+        icon: 'Layers',
+        packages: [
+          {
+            id: `pkg_${Date.now()}`,
+            name: 'স্ট্যান্ডার্ড প্যাকেজ',
+            badge: 'নতুন',
+            price: '৳৫,০০০ - ৳১০,০০০',
+            duration: '৩-৫ কার্যদিবস',
+            description: 'এই প্যাকেজের আওতায় ক্লায়েন্ট যা যা পাবেন...',
+            features: ['১ম ফিচার', '২য় ফিচার', '৩য় ফিচার'],
+            recommended: false
+          }
+        ]
+      };
+      const updatedCats = [...currentCats, newCat];
+      setActivePricingCat(updatedCats.length - 1);
+      return {
+        ...prev,
+        pricing: {
+          ...(prev.pricing || {
+            section_badge: 'কাজের সঠিক মূল্য তালিকা',
+            section_title: 'সেবা ভিত্তিক প্রাইস প্যাকেজসমূহ',
+            section_subtitle: 'আপনার প্রয়োজনীয় সেবা বেছে নিন এবং ১-ক্লিকে রিকোয়েস্ট তৈরি করুন'
+          }),
+          categories: updatedCats
+        }
+      };
+    });
+  };
+
+  const handleRemovePricingCategory = (catIndex: number) => {
+    if (window.confirm('আপনি কি নিশ্চিত যে এই পুরো ক্যাটাগরি ও এর প্যাকেজগুলো মুছে ফেলতে চান?')) {
+      setForm(prev => {
+        const currentCats = prev.pricing?.categories ? [...prev.pricing.categories] : [];
+        currentCats.splice(catIndex, 1);
+        return {
+          ...prev,
+          pricing: {
+            ...prev.pricing,
+            categories: currentCats
+          }
+        };
+      });
+      setActivePricingCat(prev => Math.max(0, prev - 1));
+    }
+  };
+
+  const handlePricingCategoryChange = (catIndex: number, field: string, value: any) => {
+    setForm(prev => {
+      const currentCats = prev.pricing?.categories ? [...prev.pricing.categories] : [];
+      currentCats[catIndex] = { ...currentCats[catIndex], [field]: value };
+      return {
+        ...prev,
+        pricing: {
+          ...prev.pricing,
+          categories: currentCats
+        }
+      };
+    });
+  };
+
+  const handleAddPricingPackage = (catIndex: number) => {
+    setForm(prev => {
+      const currentCats = prev.pricing?.categories ? [...prev.pricing.categories] : [];
+      const targetCat = currentCats[catIndex];
+      if (!targetCat) return prev;
+      const newPkg: PricingPackageItem = {
+        id: `pkg_${Date.now()}`,
+        name: 'নতুন প্যাকেজ',
+        badge: 'জনপ্রিয়',
+        price: '৳৭,৯৯৯ - ৳১২,৯৯৯',
+        duration: '৫-৭ কার্যদিবস',
+        description: 'প্যাকেজের সংক্ষিপ্ত বিবরণ ও সুবিধা...',
+        features: ['ফিচার ১', 'ফিচার ২', 'ফিচার ৩'],
+        recommended: false
+      };
+      currentCats[catIndex] = {
+        ...targetCat,
+        packages: [...(targetCat.packages || []), newPkg]
+      };
+      return {
+        ...prev,
+        pricing: {
+          ...prev.pricing,
+          categories: currentCats
+        }
+      };
+    });
+  };
+
+  const handleRemovePricingPackage = (catIndex: number, pkgIndex: number) => {
+    setForm(prev => {
+      const currentCats = prev.pricing?.categories ? [...prev.pricing.categories] : [];
+      const targetCat = currentCats[catIndex];
+      if (!targetCat) return prev;
+      const updatedPackages = [...(targetCat.packages || [])];
+      updatedPackages.splice(pkgIndex, 1);
+      currentCats[catIndex] = {
+        ...targetCat,
+        packages: updatedPackages
+      };
+      return {
+        ...prev,
+        pricing: {
+          ...prev.pricing,
+          categories: currentCats
+        }
+      };
+    });
+  };
+
+  const handlePricingPackageChange = (catIndex: number, pkgIndex: number, field: string, value: any) => {
+    setForm(prev => {
+      const currentCats = prev.pricing?.categories ? [...prev.pricing.categories] : [];
+      const targetCat = currentCats[catIndex];
+      if (!targetCat) return prev;
+      const updatedPackages = [...(targetCat.packages || [])];
+      updatedPackages[pkgIndex] = { ...updatedPackages[pkgIndex], [field]: value };
+      currentCats[catIndex] = {
+        ...targetCat,
+        packages: updatedPackages
+      };
+      return {
+        ...prev,
+        pricing: {
+          ...prev.pricing,
+          categories: currentCats
+        }
+      };
+    });
+  };
+
   const handleSaveAll = async () => {
     setSaving(true);
     await saveSettings(form);
@@ -402,7 +567,7 @@ const AdminSettings = () => {
       </div>
 
       {/* Tabs */}
-      <Tabs defaultValue="branding" className="w-full">
+      <Tabs value={currentTab} onValueChange={(val) => setSearchParams({ tab: val })} className="w-full">
         <div className="overflow-x-auto pb-2">
           <TabsList className="inline-flex w-full sm:w-auto justify-start bg-muted/60 p-1 rounded-xl">
             <TabsTrigger value="branding" className="gap-2 text-xs sm:text-sm font-semibold text-primary">
@@ -419,6 +584,9 @@ const AdminSettings = () => {
             </TabsTrigger>
             <TabsTrigger value="services" className="gap-2 text-xs sm:text-sm">
               <Layers className="w-4 h-4" /> সেবা (Services)
+            </TabsTrigger>
+            <TabsTrigger value="pricing" className="gap-2 text-xs sm:text-sm font-semibold text-emerald-600 dark:text-emerald-400">
+              <Calculator className="w-4 h-4 text-emerald-500" /> প্যাকেজ ও রেট চার্ট
             </TabsTrigger>
             <TabsTrigger value="projects" className="gap-2 text-xs sm:text-sm">
               <FolderKanban className="w-4 h-4" /> প্রজেক্ট (Projects)
@@ -969,6 +1137,338 @@ const AdminSettings = () => {
                     </div>
                   </div>
                 ))}
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        {/* ===================== PRICING & PACKAGES TAB ===================== */}
+        <TabsContent value="pricing" className="space-y-6 mt-4">
+          <Card className="rounded-2xl border-border/80 shadow-sm">
+            <CardHeader className="border-b border-border/60 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div>
+                <CardTitle className="text-xl font-bold flex items-center gap-2">
+                  <Calculator className="w-5 h-5 text-emerald-500" />
+                  ক্যাটাগরি ভিত্তিক প্যাকেজ ও রেট চার্ট কন্ট্রোল
+                </CardTitle>
+                <CardDescription>
+                  আপনার কাজের প্রাইস লিস্ট ও ডিজাইন রিকোয়েস্ট পেজের (/pricelist) সকল ক্যাটাগরি, মূল্য ও প্যাকেজ এখান থেকে সরাসরি পরিবর্তন করুন।
+                </CardDescription>
+              </div>
+              <div className="flex items-center gap-2">
+                <Button asChild variant="outline" size="sm" className="rounded-xl gap-1 text-xs">
+                  <a href="/pricelist" target="_blank" rel="noopener noreferrer">
+                    <Globe className="w-3.5 h-3.5 text-emerald-500" />
+                    <span>প্রাইস লিস্ট পেজ দেখুন</span>
+                  </a>
+                </Button>
+                <Button 
+                  onClick={handleSaveAll} 
+                  disabled={saving}
+                  size="sm"
+                  className="rounded-xl gap-1.5 text-xs bg-emerald-600 hover:bg-emerald-700 text-white"
+                >
+                  {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
+                  <span>সেভ করুন</span>
+                </Button>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-6 pt-6">
+              {/* Section Header Controls */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-muted/40 border border-border">
+                <div className="space-y-2">
+                  <Label className="text-xs font-semibold">সেকশন ব্যাজ (Badge)</Label>
+                  <Input 
+                    value={form.pricing?.section_badge || ''} 
+                    onChange={e => handlePricingSectionChange('section_badge', e.target.value)}
+                    placeholder="কাজের সঠিক মূল্য তালিকা"
+                    className="h-9 text-xs sm:text-sm rounded-xl"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label className="text-xs font-semibold">প্রধান শিরোনাম (Section Title)</Label>
+                  <Input 
+                    value={form.pricing?.section_title || ''} 
+                    onChange={e => handlePricingSectionChange('section_title', e.target.value)}
+                    placeholder="সেবা ভিত্তিক প্রাইস প্যাকেজসমূহ"
+                    className="h-9 text-xs sm:text-sm rounded-xl"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label className="text-xs font-semibold">উপ-শিরোনাম (Subtitle)</Label>
+                  <Input 
+                    value={form.pricing?.section_subtitle || ''} 
+                    onChange={e => handlePricingSectionChange('section_subtitle', e.target.value)}
+                    placeholder="আপনার প্রয়োজনীয় সেবা বেছে নিন এবং ১-ক্লিকে রিকোয়েস্ট তৈরি করুন"
+                    className="h-9 text-xs sm:text-sm rounded-xl"
+                  />
+                </div>
+              </div>
+
+              {/* Category Selector Bar */}
+              <div className="space-y-3">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                  <Label className="text-sm font-bold flex items-center gap-1.5 text-foreground">
+                    <Layers className="w-4 h-4 text-primary" />
+                    <span>সার্ভিস ক্যাটাগরি নির্বাচন করুন:</span>
+                  </Label>
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    size="sm" 
+                    onClick={handleAddPricingCategory}
+                    className="rounded-xl text-xs gap-1.5 border-dashed border-primary/40 hover:bg-primary/5 text-primary font-semibold"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>নতুন সার্ভিস ক্যাটাগরি তৈরি করুন</span>
+                  </Button>
+                </div>
+
+                <div className="flex items-center gap-2 overflow-x-auto pb-2">
+                  {(form.pricing?.categories || []).map((cat, cIdx) => (
+                    <button
+                      key={cat.id || cIdx}
+                      type="button"
+                      onClick={() => setActivePricingCat(cIdx)}
+                      className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 whitespace-nowrap border ${
+                        activePricingCat === cIdx 
+                          ? 'bg-primary text-primary-foreground border-primary shadow-xs' 
+                          : 'bg-card text-foreground hover:bg-muted border-border'
+                      }`}
+                    >
+                      <span>{cat.title || `ক্যাটাগরি ${cIdx + 1}`}</span>
+                      <Badge 
+                        variant={activePricingCat === cIdx ? "secondary" : "outline"} 
+                        className="text-[10px] px-1.5 py-0"
+                      >
+                        {(cat.packages || []).length} টি প্যাকেজ
+                      </Badge>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Active Category Editor */}
+              {form.pricing?.categories && form.pricing.categories[activePricingCat] ? (
+                (() => {
+                  const currentCategory = form.pricing.categories[activePricingCat];
+                  return (
+                    <div className="space-y-6 border border-border rounded-2xl p-4 sm:p-6 bg-card">
+                      {/* Category Details Bar */}
+                      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-border">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1 max-w-xl">
+                          <div className="space-y-1">
+                            <Label className="text-xs font-semibold">ক্যাটাগরির নাম</Label>
+                            <Input 
+                              value={currentCategory.title || ''} 
+                              onChange={e => handlePricingCategoryChange(activePricingCat, 'title', e.target.value)}
+                              placeholder="ওয়েব ডেভেলপমেন্ট / গ্রাফিক্স..."
+                              className="h-9 text-xs sm:text-sm rounded-xl font-bold"
+                            />
+                          </div>
+                          <div className="space-y-1">
+                            <Label className="text-xs font-semibold">ট্যাব ব্যাজ (সংক্ষিপ্ত নাম)</Label>
+                            <Input 
+                              value={currentCategory.badge || ''} 
+                              onChange={e => handlePricingCategoryChange(activePricingCat, 'badge', e.target.value)}
+                              placeholder="ওয়েব সাইট / ডিজাইন..."
+                              className="h-9 text-xs sm:text-sm rounded-xl"
+                            />
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                          <Button 
+                            type="button" 
+                            variant="outline" 
+                            size="sm" 
+                            onClick={() => handleAddPricingPackage(activePricingCat)}
+                            className="rounded-xl text-xs gap-1.5 bg-primary/10 text-primary border-primary/30 hover:bg-primary/20 font-bold"
+                          >
+                            <Plus className="w-3.5 h-3.5" />
+                            <span>প্যাকেজ যোগ করুন</span>
+                          </Button>
+
+                          {(form.pricing?.categories || []).length > 1 && (
+                            <Button 
+                              type="button" 
+                              variant="ghost" 
+                              size="sm" 
+                              onClick={() => handleRemovePricingCategory(activePricingCat)}
+                              className="text-xs text-destructive hover:bg-destructive/10 rounded-xl"
+                            >
+                              <Trash2 className="w-3.5 h-3.5 mr-1" />
+                              <span>ক্যাটাগরি মুছুন</span>
+                            </Button>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Package Cards List */}
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between">
+                          <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
+                            প্যাকেজ তালিকা (মোট {(currentCategory.packages || []).length} টি):
+                          </p>
+                        </div>
+
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                          {(currentCategory.packages || []).map((pkg, pIdx) => (
+                            <div 
+                              key={pkg.id || pIdx}
+                              className={`p-4 sm:p-5 rounded-2xl border transition-all space-y-4 bg-muted/20 ${
+                                pkg.recommended 
+                                  ? 'border-primary ring-1 ring-primary/40 bg-primary/[0.02]' 
+                                  : 'border-border'
+                              }`}
+                            >
+                              {/* Package Header Row */}
+                              <div className="flex items-start justify-between gap-2">
+                                <div className="space-y-1 flex-1">
+                                  <div className="flex items-center gap-2">
+                                    <span className="text-xs font-mono font-bold text-muted-foreground">#{pIdx + 1}</span>
+                                    <Input 
+                                      value={pkg.name || ''} 
+                                      onChange={e => handlePricingPackageChange(activePricingCat, pIdx, 'name', e.target.value)}
+                                      placeholder="প্যাকেজের নাম লিখুন"
+                                      className="h-8 font-bold text-sm rounded-lg"
+                                    />
+                                  </div>
+                                </div>
+
+                                <Button 
+                                  type="button" 
+                                  variant="ghost" 
+                                  size="sm" 
+                                  onClick={() => handleRemovePricingPackage(activePricingCat, pIdx)}
+                                  className="h-8 w-8 p-0 text-destructive hover:bg-destructive/10 rounded-lg shrink-0"
+                                  title="প্যাকেজ মুছুন"
+                                >
+                                  <Trash2 className="w-4 h-4" />
+                                </Button>
+                              </div>
+
+                              {/* Price, Duration, Badge Row */}
+                              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <div className="space-y-1">
+                                  <Label className="text-[11px] text-muted-foreground font-semibold flex items-center gap-1">
+                                    <Tag className="w-3 h-3 text-emerald-500" />
+                                    <span>মূল্য / রেট</span>
+                                  </Label>
+                                  <Input 
+                                    value={pkg.price || ''} 
+                                    onChange={e => handlePricingPackageChange(activePricingCat, pIdx, 'price', e.target.value)}
+                                    placeholder="৳১১,৯৯৯ - ৳১৭,৯৯৯"
+                                    className="h-8 text-xs font-mono font-bold rounded-lg"
+                                  />
+                                </div>
+
+                                <div className="space-y-1">
+                                  <Label className="text-[11px] text-muted-foreground font-semibold flex items-center gap-1">
+                                    <Clock className="w-3 h-3 text-amber-500" />
+                                    <span>ডেলিভারি সময়</span>
+                                  </Label>
+                                  <Input 
+                                    value={pkg.duration || ''} 
+                                    onChange={e => handlePricingPackageChange(activePricingCat, pIdx, 'duration', e.target.value)}
+                                    placeholder="৩-৫ কার্যদিবস"
+                                    className="h-8 text-xs rounded-lg"
+                                  />
+                                </div>
+
+                                <div className="space-y-1">
+                                  <Label className="text-[11px] text-muted-foreground font-semibold flex items-center gap-1">
+                                    <Sparkles className="w-3 h-3 text-primary" />
+                                    <span>হাইলাইটেড ব্যাজ</span>
+                                  </Label>
+                                  <Input 
+                                    value={pkg.badge || ''} 
+                                    onChange={e => handlePricingPackageChange(activePricingCat, pIdx, 'badge', e.target.value)}
+                                    placeholder="সবচেয়ে জনপ্রিয় ⭐"
+                                    className="h-8 text-xs rounded-lg"
+                                  />
+                                </div>
+                              </div>
+
+                              {/* Recommended Toggle */}
+                              <label className="flex items-center gap-2 cursor-pointer p-2 rounded-xl bg-card border border-border/80 text-xs">
+                                <input 
+                                  type="checkbox" 
+                                  checked={!!pkg.recommended} 
+                                  onChange={e => handlePricingPackageChange(activePricingCat, pIdx, 'recommended', e.target.checked)}
+                                  className="w-4 h-4 rounded text-primary focus:ring-primary"
+                                />
+                                <span className="font-semibold text-foreground flex items-center gap-1">
+                                  <Star className={`w-3.5 h-3.5 ${pkg.recommended ? 'text-amber-500 fill-amber-500' : 'text-muted-foreground'}`} />
+                                  <span>সবচেয়ে জনপ্রিয় / হাইলাইটেড প্যাকেজ হিসেবে প্রদর্শন করুন</span>
+                                </span>
+                              </label>
+
+                              {/* Description Textarea */}
+                              <div className="space-y-1">
+                                <Label className="text-[11px] text-muted-foreground font-semibold">প্যাকেজের সংক্ষিপ্ত বিবরণ</Label>
+                                <Textarea 
+                                  rows={2}
+                                  value={pkg.description || ''} 
+                                  onChange={e => handlePricingPackageChange(activePricingCat, pIdx, 'description', e.target.value)}
+                                  placeholder="এই প্যাকেজের উদ্দেশ্য বা বিস্তারিত..."
+                                  className="text-xs rounded-lg resize-none"
+                                />
+                              </div>
+
+                              {/* Features Textarea */}
+                              <div className="space-y-1">
+                                <div className="flex items-center justify-between">
+                                  <Label className="text-[11px] text-muted-foreground font-semibold">
+                                    অন্তর্ভুক্ত ফিচারসমূহ (প্রতি লাইনে একটি করে লিখুন):
+                                  </Label>
+                                  <span className="text-[10px] text-muted-foreground">{(pkg.features || []).length} টি ফিচার</span>
+                                </div>
+                                <Textarea 
+                                  rows={4}
+                                  value={(pkg.features || []).join('\n')} 
+                                  onChange={e => handlePricingPackageChange(activePricingCat, pIdx, 'features', e.target.value.split('\n'))}
+                                  placeholder="১-৩ সেকশন রেসপন্সিভ লেআউট&#10;মোবাইল অপ্টিমাইজড&#10;WhatsApp বাটন"
+                                  className="text-xs font-mono rounded-lg"
+                                />
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+
+                        <Button 
+                          type="button" 
+                          variant="outline" 
+                          onClick={() => handleAddPricingPackage(activePricingCat)}
+                          className="w-full rounded-xl py-3 border-dashed border-primary/40 hover:bg-primary/5 text-primary text-xs font-bold gap-2"
+                        >
+                          <Plus className="w-4 h-4" />
+                          <span>এই ক্যাটাগরিতে আরেকটি নতুন প্যাকেজ যোগ করুন</span>
+                        </Button>
+                      </div>
+                    </div>
+                  );
+                })()
+              ) : (
+                <div className="text-center p-8 border border-dashed rounded-2xl">
+                  <p className="text-sm text-muted-foreground mb-3">কোনো সার্ভিস ক্যাটাগরি তৈরি করা নেই।</p>
+                  <Button onClick={handleAddPricingCategory} size="sm" className="gap-2">
+                    <Plus className="w-4 h-4" /> ক্যাটাগরি তৈরি করুন
+                  </Button>
+                </div>
+              )}
+
+              {/* Bottom Save Button */}
+              <div className="pt-4 border-t border-border flex justify-end">
+                <Button 
+                  onClick={handleSaveAll} 
+                  disabled={saving}
+                  size="lg"
+                  className="rounded-xl gap-2 font-bold px-6 bg-emerald-600 hover:bg-emerald-700 text-white shadow-md hover-lift"
+                >
+                  {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+                  <span>প্যাকেজ ও রেট চার্ট সেভ করুন</span>
+                </Button>
               </div>
             </CardContent>
           </Card>
